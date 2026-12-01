@@ -274,7 +274,8 @@ public class IntakeIOTalonFX implements IntakeIO {
     inputs.intakePivotMotorSupplyCurrentAmps = intakePivotMotorSupplyCurrentAmps.getValueAsDouble();
     inputs.intakePivotMotorStatorCurrentAmps = intakePivotMotorStatorCurrentAmps.getValueAsDouble();
     inputs.intakePivotMotorSupplyVolts = intakePivotMotorSupplyVolts.getValueAsDouble();
-    inputs.intakePivotMotorTemperatureCelsius = intakePivotMotorTemperatureCelsius.getValueAsDouble();
+    inputs.intakePivotMotorTemperatureCelsius =
+        intakePivotMotorTemperatureCelsius.getValueAsDouble();
 
     // FOLLOWER MOTRO MEASUREMENTS
 
