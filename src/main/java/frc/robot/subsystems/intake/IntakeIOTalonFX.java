@@ -54,7 +54,7 @@ public class IntakeIOTalonFX implements IntakeIO {
 
   // MOTOR CONTROLLER OBJECTS
   //
-  // These references will hold the two TalonFX objects.
+  // These references will hold the three TalonFX objects.
   // The objects are created in the constructor.
 
   private final TalonFX intakePivotMotor;
@@ -246,10 +246,16 @@ public class IntakeIOTalonFX implements IntakeIO {
         intakePivotFollowerMotorVelocityRotPerSec,
         intakePivotFollowerMotorAppliedVolts,
         intakePivotFollowerMotorSupplyCurrentAmps,
+        intakePivotFollowerMotorStatorCurrentAmps,
+        intakePivotFollowerMotorSupplyVolts,
+        intakePivotFollowerMotorTemperatureCelsius,
         intakeRollerMotorPositionRot,
         intakeRollerMotorVelocityRotPerSec,
         intakeRollerMotorAppliedVolts,
         intakeRollerMotorSupplyCurrentAmps,
+        intakeRollerMotorStatorCurrentAmps,
+        intakeRollerMotorSupplyVolts,
+        intakeRollerMotorTemperatureCelsius,
         intakePivotEncoderAbsolutePositionRot);
 
     // PIVOT MOTOR MEASUREMENTS
@@ -277,7 +283,17 @@ public class IntakeIOTalonFX implements IntakeIO {
     inputs.intakePivotMotorTemperatureCelsius =
         intakePivotMotorTemperatureCelsius.getValueAsDouble();
 
-    // FOLLOWER MOTRO MEASUREMENTS
+    // FOLLOWER MOTOR MEASUREMENTS
+
+    inputs.intakePivotFollowerMotorConnected =
+        BaseStatusSignal.isAllGood(
+            intakePivotFollowerMotorPositionRot,
+            intakePivotFollowerMotorVelocityRotPerSec,
+            intakePivotFollowerMotorAppliedVolts,
+            intakePivotFollowerMotorSupplyCurrentAmps,
+            intakePivotFollowerMotorStatorCurrentAmps,
+            intakePivotFollowerMotorSupplyVolts,
+            intakePivotFollowerMotorTemperatureCelsius);
 
     inputs.intakePivotFollowerMotorPositionRad =
         Units.rotationsToRadians(intakePivotFollowerMotorPositionRot.getValueAsDouble());
@@ -289,8 +305,24 @@ public class IntakeIOTalonFX implements IntakeIO {
         intakePivotFollowerMotorAppliedVolts.getValueAsDouble();
     inputs.intakePivotFollowerMotorSupplyCurrentAmps =
         intakePivotFollowerMotorSupplyCurrentAmps.getValueAsDouble();
+    inputs.intakePivotFollowerMotorStatorCurrentAmps =
+        intakePivotFollowerMotorStatorCurrentAmps.getValueAsDouble();
+    inputs.intakePivotFollowerMotorSupplyVolts =
+        intakePivotFollowerMotorSupplyVolts.getValueAsDouble();
+    inputs.intakePivotFollowerMotorTemperatureCelsius =
+        intakePivotFollowerMotorTemperatureCelsius.getValueAsDouble();
 
     // ROLLER MOTOR MEASUREMENTS
+
+    inputs.intakeRollerMotorConnected =
+        BaseStatusSignal.isAllGood(
+            intakeRollerMotorPositionRot,
+            intakeRollerMotorVelocityRotPerSec,
+            intakeRollerMotorAppliedVolts,
+            intakeRollerMotorSupplyCurrentAmps,
+            intakeRollerMotorStatorCurrentAmps,
+            intakeRollerMotorSupplyVolts,
+            intakeRollerMotorTemperatureCelsius);
 
     inputs.intakeRollerMotorPositionRad =
         Units.rotationsToRadians(intakeRollerMotorPositionRot.getValueAsDouble());
@@ -302,8 +334,16 @@ public class IntakeIOTalonFX implements IntakeIO {
     inputs.intakeRollerMotorSupplyCurrentAmps =
         intakeRollerMotorSupplyCurrentAmps.getValueAsDouble();
 
+    inputs.intakeRollerMotorStatorCurrentAmps =
+        intakeRollerMotorStatorCurrentAmps.getValueAsDouble();
+    inputs.intakeRollerMotorSupplyVolts = intakeRollerMotorSupplyVolts.getValueAsDouble();
+    inputs.intakeRollerMotorTemperatureCelsius =
+        intakeRollerMotorTemperatureCelsius.getValueAsDouble();
+
     // Intake Pivot Encoder Measurements
 
+    inputs.intakePivotEncoderConnected =
+        BaseStatusSignal.isAllGood(intakePivotEncoderAbsolutePositionRot);
     inputs.intakePivotEncoderAbsolutePositionRad =
         Units.rotationsToRadians(intakePivotEncoderAbsolutePositionRot.getValueAsDouble());
   }

@@ -13,6 +13,7 @@ package frc.robot.subsystems.intake;
 import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 
+import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.configs.CANcoderConfiguration;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.signals.FeedbackSensorSourceValue;
@@ -37,6 +38,9 @@ import edu.wpi.first.units.measure.AngularVelocity;
  * <p>Add only the constants your mechanism actually needs.
  */
 public class IntakeConstants {
+
+  // CANBus
+  public static final CANBus roboRIOCANBus = CANBus.roboRIO();
 
   // MOTOR CONFIGURATION
   public static final class IntakePivotMotorConstants {

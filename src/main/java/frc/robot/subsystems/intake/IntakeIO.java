@@ -86,11 +86,11 @@ public interface IntakeIO {
 
     // Intake Encoder Measurements
 
-    // Intake pivot encoder absolute position in radians
-    public double intakePivotEncoderAbsolutePositionRad = 0.0;
-
-    // Intake angle to show exact position between fully extended and fully retracted.
-    public double intakePivotAngleRad = 0.0;
+    public double intakePivotEncoderAbsolutePositionRad =
+        0.0; // Intake pivot encoder absolute position in radians
+    public double intakePivotAngleRad =
+        0.0; // Intake angle to show exact position between fully extended and fully retracted.
+    public boolean intakePivotEncoderConnected = false; // Communication status
   }
 
   /**
