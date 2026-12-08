@@ -76,7 +76,6 @@ public interface IntakeIO {
 
     public double intakeRollerMotorPositionRad = 0.0; // Motor position in radians
     public double intakeRollerMotorVelocityRadPerSec = 0.0; // Motor velocity in radians per second
-
     public double intakeRollerMotorAppliedVolts = 0.0; // Voltage applied to intakeRollerMotor
     public double intakeRollerMotorSupplyVolts = 0.0; // Supply voltage (V)
     public double intakeRollerMotorSupplyCurrentAmps = 0.0; // Electrical current in amperes

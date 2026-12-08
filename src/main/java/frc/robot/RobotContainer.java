@@ -27,6 +27,7 @@ import frc.robot.subsystems.drive.ModuleIOTalonFX;
 import frc.robot.subsystems.intake.Intake;
 import frc.robot.subsystems.intake.IntakeConstants;
 import frc.robot.subsystems.intake.IntakeIO;
+import frc.robot.subsystems.intake.IntakeIOSim;
 import frc.robot.subsystems.intake.IntakeIOTalonFX;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
 
@@ -71,8 +72,8 @@ public class RobotContainer {
                     IntakeConstants.IntakeRollerMotorConstants.intakeRollerMotorCanId,
                     IntakeConstants.IntakePivotEncoderConstants.intakePivotEncoderCanId,
                     IntakeConstants.IntakePivotMotorConstants
-                        .intakePivotAndFollowerMotorsConfig, // Use same config for both lead and
-                    // follwer
+                        .intakePivotAndFollowerMotorsConfig, // Use same config for both lead &
+                    // follower
                     IntakeConstants.IntakePivotMotorConstants.intakePivotAndFollowerMotorsConfig,
                     IntakeConstants.IntakeRollerMotorConstants.intakeRollerMotorConfig,
                     IntakeConstants.IntakePivotEncoderConstants.intakePivotEncoderConfig));
@@ -89,7 +90,7 @@ public class RobotContainer {
                 new ModuleIOSim(TunerConstants.BackLeft),
                 new ModuleIOSim(TunerConstants.BackRight));
 
-        intake = new Intake(new IntakeIO() {});
+        intake = new Intake(new IntakeIOSim());
 
         break;
 
